@@ -22,18 +22,18 @@ public class NhaCungCapService {
         return nhaCungCapDAO.timTheoMa(maNCC.trim());
     }
 
-// Tra cứu / tìm kiếm nhà cung cấp theo Mã, Tên hoặc SĐT
-public List<NhaCungCap> timKiem(String tuKhoa) {
-    if (tuKhoa == null || tuKhoa.trim().isEmpty()) {
-        return layDanhSach();
+    // Tra cứu / tìm kiếm nhà cung cấp theo Mã, Tên hoặc SĐT
+    public List<NhaCungCap> timKiem(String tuKhoa) {
+        if (tuKhoa == null || tuKhoa.trim().isEmpty()) {
+            return layDanhSach();
+        }
+        String lowerKeyword = tuKhoa.trim().toLowerCase();
+        return layDanhSach().stream()
+                .filter(ncc -> (ncc.getMaNCC() != null && ncc.getMaNCC().toLowerCase().contains(lowerKeyword))
+                        || (ncc.getTenNCC() != null && ncc.getTenNCC().toLowerCase().contains(lowerKeyword))
+                        || (ncc.getSoDienThoai() != null && ncc.getSoDienThoai().contains(lowerKeyword)))
+                .collect(Collectors.toList());
     }
-    String lowerKeyword = tuKhoa.trim().toLowerCase();
-    return layDanhSach().stream()
-            .filter(ncc -> (ncc.getMaNCC() != null && ncc.getMaNCC().toLowerCase().contains(lowerKeyword))
-                    || (ncc.getTenNCC() != null && ncc.getTenNCC().toLowerCase().contains(lowerKeyword))
-                    || (ncc.getSoDienThoai() != null && ncc.getSoDienThoai().contains(lowerKeyword)))
-            .collect(Collectors.toList());
-}
 
     // Thêm nhà cung cấp mới
     public boolean them(NhaCungCap ncc) {
@@ -82,11 +82,15 @@ public List<NhaCungCap> timKiem(String tuKhoa) {
         String diaChi = ncc.getDiaChi() == null ? "" : ncc.getDiaChi().trim();
         String email = ncc.getEmail() == null ? "" : ncc.getEmail().trim();
 
-        if (ma.isEmpty()) throw new IllegalArgumentException("Mã nhà cung cấp không được để trống.");
-        if (ma.length() > 20) throw new IllegalArgumentException("Mã nhà cung cấp tối đa 20 ký tự.");
+        if (ma.isEmpty())
+            throw new IllegalArgumentException("Mã nhà cung cấp không được để trống.");
+        if (ma.length() > 20)
+            throw new IllegalArgumentException("Mã nhà cung cấp tối đa 20 ký tự.");
 
-        if (ten.isEmpty()) throw new IllegalArgumentException("Tên nhà cung cấp không được để trống.");
-        if (ten.length() > 150) throw new IllegalArgumentException("Tên nhà cung cấp tối đa 150 ký tự.");
+        if (ten.isEmpty())
+            throw new IllegalArgumentException("Tên nhà cung cấp không được để trống.");
+        if (ten.length() > 150)
+            throw new IllegalArgumentException("Tên nhà cung cấp tối đa 150 ký tự.");
 
         if (!sdt.matches("^0\\d{9}$")) {
             throw new IllegalArgumentException("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.");

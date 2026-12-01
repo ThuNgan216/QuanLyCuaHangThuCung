@@ -1,29 +1,24 @@
-package service;
+package entity;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import entity.PhieuNhap;
-
-import entity.PhieuNhap;
-import entity.SanPham;
-
-public class ChiTietPhieuNhapService {
+public class ChiTietPhieuNhap {
     private int soLuongNhap;
     private BigDecimal donGiaNhap;
     private LocalDate hanSuDung;
     private PhieuNhap maPN;
     private SanPham maSP;
 
-    public ChiTietPhieuNhapService() {
+    public ChiTietPhieuNhap() {
     }
 
-    public ChiTietPhieuNhapService(PhieuNhap maPN, SanPham maSP) {
+    public ChiTietPhieuNhap(PhieuNhap maPN, SanPham maSP) {
         this.maPN = maPN;
         this.maSP = maSP;
     }
 
-    public ChiTietPhieuNhapService(int soLuongNhap, BigDecimal donGiaNhap, LocalDate hanSuDung, PhieuNhap maPN,
+    public ChiTietPhieuNhap(int soLuongNhap, BigDecimal donGiaNhap, LocalDate hanSuDung, PhieuNhap maPN,
             SanPham maSP) {
         this.soLuongNhap = soLuongNhap;
         this.donGiaNhap = donGiaNhap;
@@ -89,7 +84,7 @@ public class ChiTietPhieuNhapService {
             return false;
         if (getClass() != obj.getClass())
             return false;
-        ChiTietPhieuNhapService other = (ChiTietPhieuNhapService) obj;
+        ChiTietPhieuNhap other = (ChiTietPhieuNhap) obj;
         if (maPN == null) {
             if (other.maPN != null)
                 return false;
