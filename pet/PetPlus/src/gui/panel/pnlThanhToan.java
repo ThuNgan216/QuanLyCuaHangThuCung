@@ -222,8 +222,8 @@ public class pnlThanhToan extends JPanel {
             return;
         }
         capNhatNhanVien();
-        dsSanPham.taiDuLieu();
-        taiKhuyenMai();
+        dsSanPham.taiDuLieu(true);
+        taiKhuyenMai(true);
     }
 
     /**
@@ -446,9 +446,17 @@ public class pnlThanhToan extends JPanel {
             public Component getListCellRendererComponent(JList<?> list, Object value, int index,
                     boolean isSelected, boolean cellHasFocus) {
                 super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (!(value instanceof KhuyenMai)) {
+                    setText("Không áp dụng");
+                    return this;
+                }
                 KhuyenMai km = (KhuyenMai) value;
-                setText(km.getTenKhuyenMai() + " (-" + dinhDangPhanTram(km.getPhanTramGiam()) + "%)");
-                setToolTipText(km.getDieuKienApDung());
+                if (km.getMaKhuyenMai() == null) {
+                    setText("Không áp dụng");
+                } else {
+                    setText(km.getTenKhuyenMai() + " (-" + dinhDangPhanTram(km.getPhanTramGiam()) + "%)");
+                    setToolTipText(km.getDieuKienApDung());
+                }
                 return this;
             }
         });
@@ -501,6 +509,7 @@ public class pnlThanhToan extends JPanel {
                     dangNapKhuyenMai = true;
                     try {
                         cboKhuyenMai.removeAllItems();
+                        cboKhuyenMai.addItem(new KhuyenMai(null, "Không áp dụng", 0f, "", null, null)); // thêm dòng này
                         for (KhuyenMai km : khuyenMaiHoaDon) {
                             cboKhuyenMai.addItem(km);
                         }
