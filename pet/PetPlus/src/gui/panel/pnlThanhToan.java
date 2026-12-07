@@ -63,6 +63,7 @@ public class pnlThanhToan extends JPanel {
     private static final NumberFormat MONEY = NumberFormat.getIntegerInstance(new Locale("vi", "VN"));
     private static final Pattern SDT_HOP_LE = Pattern.compile("^0\\d{9}$");
     private static final long GIA_TRI_MOI_DIEM = 100L;
+    private static final int HANG_MAC_DINH = 1;
 
     private static final String LOAI_SP = "Sản phẩm";
     private static final String LOAI_DV = "Dịch vụ";
@@ -565,7 +566,8 @@ public class pnlThanhToan extends JPanel {
     }
 
     private KhuyenMai layKhuyenMaiSanPhamApDung() {
-        int hangKhach = selectedKh == null ? 0 : selectedKh.hangThanhVien;
+        int hangKhach = selectedKh != null ? selectedKh.hangThanhVien
+                : (khachMoi ? HANG_MAC_DINH : 0);
         KhuyenMai totNhat = null;
         for (KhuyenMai km : khuyenMaiSanPhamHieuLuc) {
             int hangApDung = km.getHangKhachHangApDung();
@@ -640,7 +642,7 @@ public class pnlThanhToan extends JPanel {
         }
         datChoPhepNhap(txtCustomer, moi);
         datChoPhepNhap(txtAddress, moi);
-        txtMemberType.setText(moi ? "Khách hàng mới" : "");
+        txtMemberType.setText(moi ? String.valueOf(HANG_MAC_DINH) : "");
         txtPoints.setText("0");
         chkSuDungDiem.setSelected(false);
         capNhatTrangThaiDiem();

@@ -335,7 +335,7 @@ public class ThanhToanDAO {
             String diaChi) throws SQLException {
         final String sql = "INSERT INTO KhachHang "
                 + "(maKH, tenKH, sdt, diaChi, hangThanhVien, diemTichLuy) "
-                + "VALUES (?, ?, ?, ?, 0, 0)";
+                + "VALUES (?, ?, ?, ?, 1, 0)";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, maKH);
