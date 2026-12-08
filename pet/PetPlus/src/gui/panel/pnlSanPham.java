@@ -52,7 +52,8 @@ public class pnlSanPham extends JPanel {
     private final JComboBox<NhaCungCapItem> cboCategory = new JComboBox<>();
     private final Map<String, Set<String>> nhaCungCapTheoSanPham = new HashMap<>();
     private final Map<String, String> tenNhaCungCap = new HashMap<>();
-    private final JComboBox<String> cboStatus = new JComboBox<>(new String[] { "Tất cả", "Còn hàng", "Hết hàng", "Chờ nhập" });
+    private final JComboBox<String> cboStatus = new JComboBox<>(
+            new String[] { "Tất cả", "Còn hàng", "Hết hàng", "Chờ nhập" });
     private final JComboBox<String> cboDetailStatus = new JComboBox<>(new String[] { "Còn hàng", "Hết hàng" });
     private final JLabel lblBarcodePreview = new JLabel("Chưa có hình mã vạch", SwingConstants.CENTER);
     private final JLabel lblCount = new JLabel();
@@ -91,15 +92,16 @@ public class pnlSanPham extends JPanel {
         JPanel header = new JPanel(new BorderLayout());
         header.setOpaque(false);
         header.add(label("Danh sách sản phẩm", 25, PINK, true), BorderLayout.WEST);
-       JButton btnAdd = button("+ Thêm sản phẩm", true);
-btnAdd.setPreferredSize(new Dimension(145, 30));
-btnAdd.setFont(new Font("Times New Roman", Font.BOLD, 14));
-btnAdd.addActionListener(e -> {
-    gui.dialogs.dlgSanPham dlg = new gui.dialogs.dlgSanPham(SwingUtilities.getWindowAncestor(this), null);
-    dlg.setVisible(true);
-    if (dlg.isDaLuu()) {
-        loadSanPhamFromDB(); // Tải lại bảng sau khi thêm thành công
-    }});
+        JButton btnAdd = button("+ Thêm sản phẩm", true);
+        btnAdd.setPreferredSize(new Dimension(145, 30));
+        btnAdd.setFont(new Font("Times New Roman", Font.BOLD, 14));
+        btnAdd.addActionListener(e -> {
+            gui.dialogs.dlgSanPham dlg = new gui.dialogs.dlgSanPham(SwingUtilities.getWindowAncestor(this), null);
+            dlg.setVisible(true);
+            if (dlg.isDaLuu()) {
+                loadSanPhamFromDB(); // Tải lại bảng sau khi thêm thành công
+            }
+        });
         JPanel buttonWrapper = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         buttonWrapper.setOpaque(false);
         buttonWrapper.add(btnAdd);
@@ -190,12 +192,13 @@ btnAdd.addActionListener(e -> {
         JPanel top = new JPanel(new BorderLayout());
         top.setOpaque(false);
         top.add(label("Thông tin sản phẩm", 19, PINK, true), BorderLayout.WEST);
-        
+
         JButton btnEdit = button("Chỉnh sửa", false);
         btnEdit.addActionListener(e -> {
             int selectedRow = table.getSelectedRow();
             if (selectedRow < 0) {
-                JOptionPane.showMessageDialog(this, "Vui lòng chọn sản phẩm cần chỉnh sửa trên bảng.", "Thông báo", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Vui lòng chọn sản phẩm cần chỉnh sửa trên bảng.", "Thông báo",
+                        JOptionPane.WARNING_MESSAGE);
                 return;
             }
             SanPham spDangChon = sanPhamDangHienThi.get(selectedRow);
@@ -208,7 +211,7 @@ btnAdd.addActionListener(e -> {
         top.add(btnEdit, BorderLayout.EAST);
         panel.add(top, BorderLayout.NORTH);
 
-JPanel fields = new JPanel(new GridBagLayout());
+        JPanel fields = new JPanel(new GridBagLayout());
         fields.setOpaque(false);
         GridBagConstraints gc = new GridBagConstraints();
         gc.gridx = 0;
@@ -223,7 +226,7 @@ JPanel fields = new JPanel(new GridBagLayout());
         addField(fields, gc, y++, "Số lượng tồn", txtStock);
         addField(fields, gc, y++, "Trạng thái", cboDetailStatus);
         addField(fields, gc, y++, "Nhà cung cấp", txtSupplier);
-        
+
         for (JTextField field : new JTextField[] { txtBarcode, txtName, txtGiaNhap, txtPrice, txtStock, txtSupplier }) {
             field.setEditable(false);
         }
@@ -235,10 +238,10 @@ JPanel fields = new JPanel(new GridBagLayout());
         lblBarcodePreview.setPreferredSize(new Dimension(0, 122));
         lblBarcodePreview.setBorder(BorderFactory.createDashedBorder(BORDER));
         bottom.add(lblBarcodePreview, BorderLayout.NORTH);
-        
+
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         actions.setOpaque(false);
-        
+
         JButton btnView = button("Xem mã vạch", false);
         JButton btnDelete = button("Xóa SP", false);
         btnDelete.setForeground(Color.RED);
@@ -248,11 +251,11 @@ JPanel fields = new JPanel(new GridBagLayout());
         btnCreateBarcode.setToolTipText("Dựng lại hình từ số mã vạch đang lưu trong cơ sở dữ liệu; không đổi số mã.");
         btnView.addActionListener(e -> xemMaVach());
         btnCreateBarcode.setEnabled(false);
-        
+
         actions.add(btnCreateBarcode);
         actions.add(btnView);
         actions.add(btnDelete);
-        
+
         bottom.add(actions, BorderLayout.SOUTH);
         panel.add(bottom, BorderLayout.SOUTH);
         return panel;
@@ -261,13 +264,15 @@ JPanel fields = new JPanel(new GridBagLayout());
     private void xoaSanPhamDangChon() {
         int viewRow = table.getSelectedRow();
         if (viewRow < 0) {
-            JOptionPane.showMessageDialog(this, "Vui lòng chọn sản phẩm cần xóa trên bảng.", "Thông báo", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Vui lòng chọn sản phẩm cần xóa trên bảng.", "Thông báo",
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
         int row = table.convertRowIndexToModel(viewRow);
         SanPham sp = sanPhamDangHienThi.get(row);
 
-        int confirm = JOptionPane.showConfirmDialog(this, "Bạn có chắc muốn xóa sản phẩm " + sp.getTenSP() + "?", "Xác nhận xóa", JOptionPane.YES_NO_OPTION);
+        int confirm = JOptionPane.showConfirmDialog(this, "Bạn có chắc muốn xóa sản phẩm " + sp.getTenSP() + "?",
+                "Xác nhận xóa", JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
             try {
                 if (new SanPhamDAO().xoa(sp.getMaSP())) {
@@ -275,7 +280,8 @@ JPanel fields = new JPanel(new GridBagLayout());
                     loadSanPhamFromDB();
                 }
             } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this, "Không thể xử lý yêu cầu xóa sản phẩm: " + ex.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Không thể xử lý yêu cầu xóa sản phẩm: " + ex.getMessage(), "Lỗi",
+                        JOptionPane.ERROR_MESSAGE);
             }
         }
     }
@@ -423,8 +429,10 @@ JPanel fields = new JPanel(new GridBagLayout());
         txtName.setText(sp.getTenSP());
         txtPrice.setText(tienVietNam.format(sp.getGiaBan()) + " đ");
         txtStock.setText(String.valueOf(sp.getSoLuongTon()));
-        cboDetailStatus.setSelectedItem(sp.getSoLuongTon() > 0 ? "Còn hàng" : (sp.getSoLuongTon() == 0 && nhaCungCapTheoSanPham.containsKey(sp.getMaSP()) ? "Hết hàng" : "Chờ nhập"));
-        
+        cboDetailStatus.setSelectedItem(sp.getSoLuongTon() > 0 ? "Còn hàng"
+                : (sp.getSoLuongTon() == 0 && nhaCungCapTheoSanPham.containsKey(sp.getMaSP()) ? "Hết hàng"
+                        : "Chờ nhập"));
+
         // Truy vấn hiển thị giá nhập gần nhất
         try {
             float giaNhap = new SanPhamDAO().layGiaNhapGanNhatTongQuat(sp.getMaSP());
@@ -528,7 +536,8 @@ JPanel fields = new JPanel(new GridBagLayout());
                     btnCreateBarcode.setEnabled(true);
                 } catch (Exception ex) {
                     btnCreateBarcode.setText(txtBarcode.getText().trim().isEmpty()
-                            ? "Tạo mã vạch" : "Tạo lại mã vạch");
+                            ? "Tạo mã vạch"
+                            : "Tạo lại mã vạch");
                     btnCreateBarcode.setEnabled(true);
                     lblBarcodePreview.setText("Tạo mã vạch thất bại");
                     JOptionPane.showMessageDialog(pnlSanPham.this,

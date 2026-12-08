@@ -17,7 +17,7 @@ public class PhieuNhapDAO {
     // Thêm Phiếu Nhập mới
     public boolean them(PhieuNhap pn, Connection con) throws SQLException {
         String sql = "INSERT INTO PhieuNhap (maPN, ngayNhap, maNV, maNCC) VALUES (?, ?, ?, ?)";
-        
+
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, pn.getMaPN());
             ps.setDate(2, Date.valueOf(pn.getNgayNhap()));
@@ -28,18 +28,19 @@ public class PhieuNhapDAO {
         }
     }
 
-    // Lấy danh sách toàn bộ phiếu nhập JOIN với Nhân Viên và Nhà Cung Cấp để lấy đầy đủ Tên
+    // Lấy danh sách toàn bộ phiếu nhập JOIN với Nhân Viên và Nhà Cung Cấp để lấy
+    // đầy đủ Tên
     public List<PhieuNhap> layDanhSach() {
         List<PhieuNhap> ds = new ArrayList<>();
         String sql = "SELECT pn.maPN, pn.ngayNhap, pn.maNV, nv.tenNV, pn.maNCC, ncc.tenNCC " +
-                     "FROM PhieuNhap pn " +
-                     "LEFT JOIN NhanVien nv ON pn.maNV = nv.maNV " +
-                     "LEFT JOIN NhaCungCap ncc ON pn.maNCC = ncc.maNCC " +
-                     "ORDER BY pn.ngayNhap DESC, pn.maPN DESC";
+                "FROM PhieuNhap pn " +
+                "LEFT JOIN NhanVien nv ON pn.maNV = nv.maNV " +
+                "LEFT JOIN NhaCungCap ncc ON pn.maNCC = ncc.maNCC " +
+                "ORDER BY pn.ngayNhap DESC, pn.maPN DESC";
 
         try (Connection con = ConnectDB.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 NhanVien nv = new NhanVien();
@@ -54,8 +55,7 @@ public class PhieuNhapDAO {
                         rs.getString("maPN"),
                         rs.getDate("ngayNhap").toLocalDate(),
                         nv,
-                        ncc
-                );
+                        ncc);
                 ds.add(pn);
             }
         } catch (SQLException e) {
@@ -63,18 +63,18 @@ public class PhieuNhapDAO {
         }
         return ds;
     }
-    
+
     // Tìm kiếm phiếu nhập theo mã phiếu nhập
     public PhieuNhap timTheoMa(String maPN) {
         String sql = "SELECT pn.maPN, pn.ngayNhap, pn.maNV, nv.tenNV, pn.maNCC, ncc.tenNCC " +
-                     "FROM PhieuNhap pn " +
-                     "LEFT JOIN NhanVien nv ON pn.maNV = nv.maNV " +
-                     "LEFT JOIN NhaCungCap ncc ON pn.maNCC = ncc.maNCC " +
-                     "WHERE pn.maPN = ?";
-        
+                "FROM PhieuNhap pn " +
+                "LEFT JOIN NhanVien nv ON pn.maNV = nv.maNV " +
+                "LEFT JOIN NhaCungCap ncc ON pn.maNCC = ncc.maNCC " +
+                "WHERE pn.maPN = ?";
+
         try (Connection con = ConnectDB.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-             
+                PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setString(1, maPN);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -90,8 +90,7 @@ public class PhieuNhapDAO {
                             rs.getString("maPN"),
                             rs.getDate("ngayNhap").toLocalDate(),
                             nv,
-                            ncc
-                    );
+                            ncc);
                 }
             }
         } catch (SQLException e) {

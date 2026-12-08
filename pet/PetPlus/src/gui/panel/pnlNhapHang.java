@@ -1,6 +1,7 @@
 package gui.panel;
 
 import dao.ChiTietPhieuNhapDAO;
+import entity.ChiTietPhieuNhap;
 import entity.PhieuNhap;
 import gui.dialogs.dlgPhieuNhap;
 import java.awt.*;
@@ -9,8 +10,6 @@ import java.awt.event.MouseEvent;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-
-import entity.ChiTietPhieuNhap;
 import service.NhapHangService;
 import utils.PetPlusTheme;
 
