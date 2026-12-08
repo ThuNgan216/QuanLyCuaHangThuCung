@@ -14,172 +14,158 @@ import java.util.List;
 
 public class pnlTimKiemNhanVien extends JPanel {
 
-    private final NhanVienDAO dao = new NhanVienDAO();
+        private final NhanVienDAO dao = new NhanVienDAO();
 
-    private final JTextField txtTim = PetPlusUI.textField();
+        private final JTextField txtTim = PetPlusUI.textField();
 
-    private final DefaultTableModel model = new DefaultTableModel(
-            new String[] {
-                    "Mã NV", "Họ tên", "Số điện thoại", "CCCD",
-                    "Địa chỉ", "Email", "Chức vụ", "Trạng thái"
-            }, 0) {
+        private final DefaultTableModel model = new DefaultTableModel(
+                        new String[] {
+                                        "Mã NV", "Họ tên", "Số điện thoại", "CCCD",
+                                        "Địa chỉ", "Email", "Chức vụ", "Trạng thái"
+                        }, 0) {
 
-        @Override
-        public boolean isCellEditable(int row, int column) {
-            return false;
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                        return false;
+                }
+        };
+
+        private final JTable tblNV = new JTable(model);
+
+        private final JButton btnTim = PetPlusUI.button("Tìm kiếm", true);
+
+        private final JButton btnLamMoi = PetPlusUI.button("Làm mới", false);
+
+        public pnlTimKiemNhanVien() {
+                initComponents();
+                initEvents();
+                timKiem();
         }
-    };
 
-    private final JTable tblNV = new JTable(model);
+        private void initComponents() {
 
-    private final JButton btnTim =
-            PetPlusUI.button("Tìm kiếm", true);
+                setLayout(new BorderLayout(0, 20));
+                setBackground(PetPlusUI.BACKGROUND);
 
-    private final JButton btnLamMoi =
-            PetPlusUI.button("Làm mới", false);
+                setBorder(BorderFactory.createEmptyBorder(
+                                25, 30, 25, 30));
 
+                JLabel lblTitle = new JLabel("TÌM KIẾM NHÂN VIÊN");
+                lblTitle.setFont(PetPlusUI.font(Font.BOLD, 25));
+                lblTitle.setForeground(PetPlusUI.PRIMARY);
 
-    public pnlTimKiemNhanVien() {
-        initComponents();
-        initEvents();
-        timKiem();
-    }
+                JPanel pnlTitle = new JPanel(new GridLayout(1, 1));
+                pnlTitle.setOpaque(false);
+                pnlTitle.add(lblTitle);
 
+                JLabel lblTim = PetPlusUI.label("Tìm nhân viên:");
 
-    private void initComponents() {
+                txtTim.setToolTipText(
+                                "Nhập mã nhân viên, họ tên hoặc số điện thoại");
 
-        setLayout(new BorderLayout(0, 20));
-        setBackground(PetPlusUI.BACKGROUND);
+                btnTim.setPreferredSize(new Dimension(160, 42));
+                btnLamMoi.setPreferredSize(new Dimension(160, 42));
 
-        setBorder(BorderFactory.createEmptyBorder(
-                25, 30, 25, 30
-        ));
+                JPanel pnlButtons = new JPanel(
+                                new GridLayout(1, 2, 12, 0));
+                pnlButtons.setOpaque(false);
 
-        JLabel lblTitle = new JLabel("TÌM KIẾM NHÂN VIÊN");
-        lblTitle.setFont(PetPlusUI.font(Font.BOLD, 25));
-        lblTitle.setForeground(PetPlusUI.PRIMARY);
+                pnlButtons.add(btnTim);
+                pnlButtons.add(btnLamMoi);
 
-        JPanel pnlTitle = new JPanel(new GridLayout(1, 1));
-        pnlTitle.setOpaque(false);
-        pnlTitle.add(lblTitle);
+                JPanel pnlSearch = new JPanel(
+                                new BorderLayout(15, 0));
+                pnlSearch.setBackground(PetPlusUI.WHITE);
+                pnlSearch.setBorder(BorderFactory.createEmptyBorder(
+                                18, 20, 18, 20));
 
-        JLabel lblTim = PetPlusUI.label("Tìm nhân viên:");
+                pnlSearch.add(lblTim, BorderLayout.WEST);
+                pnlSearch.add(txtTim, BorderLayout.CENTER);
+                pnlSearch.add(pnlButtons, BorderLayout.EAST);
 
-        txtTim.setToolTipText(
-                "Nhập mã nhân viên, họ tên hoặc số điện thoại"
-        );
+                // Panel trên cùng
+                JPanel pnlTop = new JPanel(
+                                new BorderLayout(0, 25));
+                pnlTop.setOpaque(false);
 
-        btnTim.setPreferredSize(new Dimension(160, 42));
-        btnLamMoi.setPreferredSize(new Dimension(160, 42));
+                pnlTop.add(pnlTitle, BorderLayout.NORTH);
+                pnlTop.add(pnlSearch, BorderLayout.CENTER);
 
-        JPanel pnlButtons = new JPanel(
-                new GridLayout(1, 2, 12, 0)
-        );
-        pnlButtons.setOpaque(false);
+                add(pnlTop, BorderLayout.NORTH);
 
-        pnlButtons.add(btnTim);
-        pnlButtons.add(btnLamMoi);
+                // 2. BẢNG DANH SÁCH NHÂN VIÊN
+                PetPlusUI.styleTable(tblNV);
 
-        JPanel pnlSearch = new JPanel(
-                new BorderLayout(15, 0)
-        );
-        pnlSearch.setBackground(PetPlusUI.WHITE);
-        pnlSearch.setBorder(BorderFactory.createEmptyBorder(
-                18, 20, 18, 20
-        ));
+                tblNV.setSelectionMode(
+                                ListSelectionModel.SINGLE_SELECTION);
 
-        pnlSearch.add(lblTim, BorderLayout.WEST);
-        pnlSearch.add(txtTim, BorderLayout.CENTER);
-        pnlSearch.add(pnlButtons, BorderLayout.EAST);
+                tblNV.setAutoResizeMode(JTable.AUTO_RESIZE_SUBSEQUENT_COLUMNS);
 
-        // Panel trên cùng
-        JPanel pnlTop = new JPanel(
-                new BorderLayout(0, 25)
-        );
-        pnlTop.setOpaque(false);
+                tblNV.getColumnModel().getColumn(0).setPreferredWidth(90);
+                tblNV.getColumnModel().getColumn(1).setPreferredWidth(170);
+                tblNV.getColumnModel().getColumn(2).setPreferredWidth(130);
+                tblNV.getColumnModel().getColumn(3).setPreferredWidth(140);
+                tblNV.getColumnModel().getColumn(4).setPreferredWidth(190);
+                tblNV.getColumnModel().getColumn(5).setPreferredWidth(210);
+                tblNV.getColumnModel().getColumn(6).setPreferredWidth(170);
+                tblNV.getColumnModel().getColumn(7).setPreferredWidth(130);
 
-        pnlTop.add(pnlTitle, BorderLayout.NORTH);
-        pnlTop.add(pnlSearch, BorderLayout.CENTER);
+                JScrollPane scrollPane = PetPlusUI.scrollTable(tblNV);
 
-        add(pnlTop, BorderLayout.NORTH);
+                add(scrollPane, BorderLayout.CENTER);
+        }
 
-        // 2. BẢNG DANH SÁCH NHÂN VIÊN
-        PetPlusUI.styleTable(tblNV);
+        private void initEvents() {
 
-        tblNV.setSelectionMode(
-                ListSelectionModel.SINGLE_SELECTION
-        );
+                btnTim.addActionListener(e -> timKiem());
 
-        tblNV.setAutoResizeMode(
-                JTable.AUTO_RESIZE_OFF
-        );
-
-        tblNV.getColumnModel().getColumn(0).setPreferredWidth(90);
-        tblNV.getColumnModel().getColumn(1).setPreferredWidth(170);
-        tblNV.getColumnModel().getColumn(2).setPreferredWidth(130);
-        tblNV.getColumnModel().getColumn(3).setPreferredWidth(140);
-        tblNV.getColumnModel().getColumn(4).setPreferredWidth(190);
-        tblNV.getColumnModel().getColumn(5).setPreferredWidth(210);
-        tblNV.getColumnModel().getColumn(6).setPreferredWidth(170);
-        tblNV.getColumnModel().getColumn(7).setPreferredWidth(130);
-
-        JScrollPane scrollPane =
-                PetPlusUI.scrollTable(tblNV);
-
-        add(scrollPane, BorderLayout.CENTER);
-    }
-
-    private void initEvents() {
-
-        btnTim.addActionListener(e -> timKiem());
-
-        txtTim.addActionListener(e -> timKiem());
-        btnLamMoi.addActionListener(e -> {
-            txtTim.setText("");
-            timKiem();
-            txtTim.requestFocusInWindow();
-        });
-    }
-    private void timKiem() {
-
-        String tuKhoa = txtTim.getText().trim();
-
-        try {
-
-            List<NhanVien> danhSach = dao.timKiem(tuKhoa);
-
-        
-            model.setRowCount(0);
-
-            for (NhanVien nv : danhSach) {
-
-                TaiKhoan tk = nv.getMaTK();
-
-                model.addRow(new Object[] {
-                        nv.getMaNV(),
-                        nv.getTenNV(),
-                        nv.getSdt(),
-                        nv.getCccd(),
-                        nv.getDiaChi(),
-                        nv.getEmail(),
-                        nv.getChucVu(),
-                        tk == null ? "" : tk.getTrangThai()
+                txtTim.addActionListener(e -> timKiem());
+                btnLamMoi.addActionListener(e -> {
+                        txtTim.setText("");
+                        timKiem();
+                        txtTim.requestFocusInWindow();
                 });
-            }
-
-        } catch (SQLException e) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Không thể tìm kiếm nhân viên:\n"
-                            + e.getMessage(),
-                    "Lỗi dữ liệu",
-                    JOptionPane.ERROR_MESSAGE
-            );
         }
-    }
-    public void taiLaiDuLieu() {
-        txtTim.setText("");
-        timKiem();
-    }
+
+        private void timKiem() {
+
+                String tuKhoa = txtTim.getText().trim();
+
+                try {
+
+                        List<NhanVien> danhSach = dao.timKiem(tuKhoa);
+
+                        model.setRowCount(0);
+
+                        for (NhanVien nv : danhSach) {
+
+                                TaiKhoan tk = nv.getMaTK();
+
+                                model.addRow(new Object[] {
+                                                nv.getMaNV(),
+                                                nv.getTenNV(),
+                                                nv.getSdt(),
+                                                nv.getCccd(),
+                                                nv.getDiaChi(),
+                                                nv.getEmail(),
+                                                nv.getChucVu(),
+                                                tk == null ? "" : tk.getTrangThai()
+                                });
+                        }
+
+                } catch (SQLException e) {
+
+                        JOptionPane.showMessageDialog(
+                                        this,
+                                        "Không thể tìm kiếm nhân viên:\n"
+                                                        + e.getMessage(),
+                                        "Lỗi dữ liệu",
+                                        JOptionPane.ERROR_MESSAGE);
+                }
+        }
+
+        public void taiLaiDuLieu() {
+                txtTim.setText("");
+                timKiem();
+        }
 }
