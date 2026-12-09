@@ -121,10 +121,14 @@ public class dlgSanPham extends JDialog {
             SanPham sp = new SanPham(ma, ten, gia, tonCu);
 
             if (sanPhamHienTai == null) {
-                service.them(sp);
+                if (!service.them(sp)) {
+                    throw new RuntimeException("Không thể thêm sản phẩm vào cơ sở dữ liệu.");
+                }
                 JOptionPane.showMessageDialog(this, "Thêm sản phẩm mới thành công (Trạng thái: Chờ nhập)!");
             } else {
-                service.capNhat(sp);
+                if (!service.capNhat(sp)) {
+                    throw new RuntimeException("Không thể cập nhật sản phẩm.");
+                }
                 JOptionPane.showMessageDialog(this, "Cập nhật sản phẩm thành công!");
             }
             daLuu = true;

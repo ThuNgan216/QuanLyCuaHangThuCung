@@ -2,7 +2,6 @@ package service;
 
 import dao.SanPhamDAO;
 import entity.SanPham;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,8 +26,7 @@ public class SanPhamService {
             }
             return sanPhamDAO.them(sp);
         } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
+            throw new RuntimeException("Lỗi SQL khi thêm sản phẩm: " + e.getMessage(), e);
         }
     }
 

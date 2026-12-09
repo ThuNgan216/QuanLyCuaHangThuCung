@@ -117,7 +117,7 @@ public class SanPhamDAO {
     }
 
     public boolean them(SanPham sp) throws SQLException {
-        String sql = "INSERT INTO dbo.SanPham (maSP, tenSP, giaBan, soLuongTon) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO dbo.SanPham (maSP, tenSP, giaBan, soLuongTon, trangThai) VALUES (?, ?, ?, ?, N'Chờ nhập')";
         try (Connection con = ConnectDB.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -229,11 +229,12 @@ public class SanPhamDAO {
                 "FROM dbo.SanPham sp " +
                 "INNER JOIN dbo.ChiTietPhieuNhap ct ON sp.maSP = ct.maSP " +
                 "INNER JOIN dbo.PhieuNhap pn ON ct.maPN = pn.maPN " +
-                "WHERE pn.maNCC = ? AND sp.trangThai <> N'Đã xóa' " +
+                "WHERE pn.maNCC = ? AND ISNULL(sp.trangThai, N'') <> N'Đã xóa' " +
                 "UNION " +
                 "SELECT sp.maSP, sp.tenSP, sp.giaBan, sp.soLuongTon " +
                 "FROM dbo.SanPham sp " +
-                "WHERE sp.trangThai <> N'Đã xóa' AND sp.maSP NOT IN (SELECT maSP FROM dbo.ChiTietPhieuNhap)";
+                "WHERE ISNULL(sp.trangThai, N'') <> N'Đã xóa' " +
+                "AND NOT EXISTS (SELECT 1 FROM dbo.ChiTietPhieuNhap ct2 WHERE ct2.maSP = sp.maSP)";
 
         try (Connection con = ConnectDB.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql)) {

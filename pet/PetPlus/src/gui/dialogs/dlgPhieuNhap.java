@@ -110,13 +110,6 @@ public class dlgPhieuNhap extends JDialog {
             }
         });
 
-        cboNhaCungCap.addActionListener(e -> {
-            NhaCungCap nccSelected = (NhaCungCap) cboNhaCungCap.getSelectedItem();
-            if (nccSelected != null) {
-                capNhatDanhSachSanPhamTheoNCC(nccSelected.getMaNCC());
-            }
-        });
-
         // Custom Renderer cho ComboBox Nhân Viên
         cboNhanVien.setRenderer(new DefaultListCellRenderer() {
             @Override
