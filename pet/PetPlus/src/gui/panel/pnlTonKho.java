@@ -7,7 +7,9 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import gui.dialogs.dlgDieuChinhTonKho;
 import service.TonKhoService;
+import utils.Auth;
 import utils.PetPlusTheme;
 
 public class pnlTonKho extends JPanel {
@@ -39,6 +41,18 @@ public class pnlTonKho extends JPanel {
         lblTitle.setForeground(new Color(224, 25, 91));
         pnlNorth.add(lblTitle, BorderLayout.WEST);
 
+        JPanel pnlTools = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        pnlTools.setOpaque(false);
+        if (Auth.hasFullAccess()) {
+            JButton btnDieuChinh = new JButton("Kiểm kê / Điều chỉnh");
+            btnDieuChinh.setBackground(new Color(250, 48, 115));
+            btnDieuChinh.setForeground(Color.WHITE);
+            btnDieuChinh.setFocusPainted(false);
+            btnDieuChinh.setFont(new Font("Arial", Font.BOLD, 12));
+            btnDieuChinh.addActionListener(e -> moDieuChinhTonKho());
+            pnlTools.add(btnDieuChinh);
+        }
+
         // Panel chứa thẻ card tổng quan và bộ lọc
         JPanel pnlFilterWrapper = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 0));
         pnlFilterWrapper.setOpaque(false);
@@ -69,7 +83,13 @@ public class pnlTonKho extends JPanel {
         pnlFilter.add(btnLoc);
 
         pnlFilterWrapper.add(pnlFilter);
-        pnlNorth.add(pnlFilterWrapper, BorderLayout.EAST);
+        JPanel pnlRight = new JPanel(new BorderLayout(0, 8));
+        pnlRight.setOpaque(false);
+        if (pnlTools.getComponentCount() > 0) {
+            pnlRight.add(pnlTools, BorderLayout.NORTH);
+        }
+        pnlRight.add(pnlFilterWrapper, BorderLayout.CENTER);
+        pnlNorth.add(pnlRight, BorderLayout.EAST);
 
         add(pnlNorth, BorderLayout.NORTH);
 
@@ -160,5 +180,10 @@ public class pnlTonKho extends JPanel {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Không thể tải dữ liệu tồn kho: " + ex.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private void moDieuChinhTonKho() {
+        new dlgDieuChinhTonKho(SwingUtilities.getWindowAncestor(this),
+                () -> taiDanhSach((int) spnMucToiThieu.getValue())).setVisible(true);
     }
 }
