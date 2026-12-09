@@ -1,6 +1,7 @@
 package gui.panel;
 
 import entity.PhieuTiepNhanThuCung;
+import gui.dialogs.dlgBoSungDichVuTiepNhan;
 import gui.dialogs.dlgTiepNhanThuCung;
 import service.TiepNhanThuCungService;
 
@@ -76,12 +77,14 @@ public class pnlTiepNhanThuCung extends JPanel {
         JButton btnTheoLich = new JButton("Tiếp nhận theo lịch hẹn");
         JButton btnKhachTrucTiep = new JButton("Tiếp nhận khách trực tiếp");
         JButton btnTrangThai = new JButton("Cập nhật trạng thái");
+        JButton btnBoSungDichVu = new JButton("Bổ sung dịch vụ");
         JButton btnChiTiet = new JButton("Xem phiếu");
         JButton btnTai = new JButton("Tải danh sách");
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 5));
         bottom.setBackground(Color.WHITE);
         bottom.add(btnTai);
         bottom.add(btnChiTiet);
+        bottom.add(btnBoSungDichVu);
         bottom.add(btnTrangThai);
         bottom.add(btnTheoLich);
         bottom.add(btnKhachTrucTiep);
@@ -94,6 +97,7 @@ public class pnlTiepNhanThuCung extends JPanel {
         btnTheoLich.addActionListener(e -> moTiepNhan(true));
         btnKhachTrucTiep.addActionListener(e -> moTiepNhan(false));
         btnTrangThai.addActionListener(e -> capNhatTrangThai());
+        btnBoSungDichVu.addActionListener(e -> boSungDichVu());
         btnChiTiet.addActionListener(e -> xemPhieu());
         table.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) {
@@ -150,6 +154,16 @@ public class pnlTiepNhanThuCung extends JPanel {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Không thể cập nhật trạng thái",
                     JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private void boSungDichVu() {
+        PhieuTiepNhanThuCung phieu = layDongChon();
+        if (phieu == null) {
+            JOptionPane.showMessageDialog(this, "Chọn phiếu cần bổ sung dịch vụ.");
+            return;
+        }
+        new dlgBoSungDichVuTiepNhan(SwingUtilities.getWindowAncestor(this), phieu,
+                () -> taiDanhSach(txtTim.getText())).setVisible(true);
     }
 
     private void xemPhieu() {

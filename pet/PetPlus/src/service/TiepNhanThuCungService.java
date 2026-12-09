@@ -14,6 +14,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import utils.Auth;
 
 /** Nghiệp vụ check-in và theo dõi thú cưng tại cửa hàng. */
 public class TiepNhanThuCungService {
@@ -32,6 +33,16 @@ public class TiepNhanThuCungService {
     public List<LichHen> layLichHenChoTiepNhan() { return dao.layLichHenChoTiepNhan(); }
     public List<DichVu> layDichVuTheoLichHen(String maLichHen) { return dao.layDichVuTheoLichHen(maLichHen); }
     public List<DichVu> layDichVuChoTiepNhan() { return dao.layDichVuChoTiepNhan(); }
+    public List<DichVu> layDichVuMauBoSung() { return dao.layDichVuMauBoSung(); }
+    public List<DichVu> layDichVuCuaPhieu(String maTiepNhan) { return dao.layDichVuCuaPhieu(maTiepNhan); }
+    public void boSungDichVu(String maTiepNhan, List<String> maDichVuMau) {
+        kiemTraQuyenCapNhat();
+        if (maTiepNhan == null || maTiepNhan.trim().isEmpty())
+            throw new IllegalArgumentException("Không tìm thấy mã phiếu tiếp nhận.");
+        if (maDichVuMau == null || maDichVuMau.isEmpty())
+            throw new IllegalArgumentException("Hãy thêm ít nhất một dịch vụ cần bổ sung.");
+        dao.boSungDichVuVaoPhieu(maTiepNhan, maDichVuMau);
+    }
     public List<KhachHang> timKhachHangTheoSdt(String soDienThoai) {
         if (soDienThoai == null || soDienThoai.replaceAll("\\D", "").length() < 3)
             throw new IllegalArgumentException("Vui lòng nhập ít nhất 3 chữ số điện thoại để tra cứu.");
@@ -100,5 +111,10 @@ public class TiepNhanThuCungService {
     private void gioiHan(String giaTri, int toiDa, String ten) {
         if (giaTri != null && giaTri.length() > toiDa)
             throw new IllegalArgumentException(ten + " tối đa " + toiDa + " ký tự.");
+    }
+
+    private void kiemTraQuyenCapNhat() {
+        if (!Auth.hasFullAccess() && !Auth.hasRole("BAN_HANG", "CHAM_SOC"))
+            throw new SecurityException("Vai trò hiện tại không có quyền cập nhật dịch vụ trên phiếu tiếp nhận.");
     }
 }

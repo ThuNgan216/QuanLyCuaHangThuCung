@@ -1696,6 +1696,7 @@ public class pnlThanhToan extends JPanel {
         final KhuyenMai khuyenMaiSanPham = khuyenMaiSanPhamDangApDung;
         final int diemSuDung = soDiemSuDung;
         final String maTiepNhan = maTiepNhanDangLap;
+        final Set<String> maDichVuDaNap = new HashSet<>(maDichVuPhieuDangLap);
         // Mã giao dịch ngân hàng (chỉ có khi chuyển khoản đã được nhận tiền)
         final String maGDNH = rbQR.isSelected() ? maGiaoDichNH : null;
 
@@ -1747,7 +1748,8 @@ public class pnlThanhToan extends JPanel {
                                 diemSuDung,
                                 tienKhachDua,
                                 maTiepNhan,
-                                maGDNH);
+                                maGDNH,
+                                maDichVuDaNap);
                         if (maTiepNhan != null)
                             tiepNhanThuCungDAO.danhDauDaThanhToan(con, maTiepNhan);
                         con.commit();
@@ -1815,7 +1817,8 @@ public class pnlThanhToan extends JPanel {
             int diemSuDung,
             long tienKhachDua,
             String maHoaDonTiepNhan,
-            String maGiaoDichNganHang) throws SQLException {
+            String maGiaoDichNganHang,
+            Set<String> maDichVuDaNap) throws SQLException {
 
         String maPTTT = thanhToanDAO.layMaPTTT(con, phuongThuc);
 
@@ -1847,6 +1850,10 @@ public class pnlThanhToan extends JPanel {
             // TRƯỜNG HỢP 2: THANH TOÁN PHIẾU TIẾP NHẬN
             // Giữ nguyên mã hóa đơn đã được tạo trước đó
             maHD = maHoaDonTiepNhan;
+
+            // Nếu nhân viên bổ sung dịch vụ sau khi quầy đã nạp phiếu, bắt buộc nạp lại
+            // để tránh ghi đè mất dịch vụ mới bằng danh sách cũ đang nằm trên màn hình.
+            tiepNhanThuCungDAO.kiemTraDichVuPhieuChuaThayDoi(con, maHD, maDichVuDaNap);
 
             thanhToanDAO.capNhatThanhToanHoaDon(
                     con,
