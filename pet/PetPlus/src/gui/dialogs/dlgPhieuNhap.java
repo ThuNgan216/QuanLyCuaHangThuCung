@@ -3,6 +3,7 @@ package gui.dialogs;
 import dao.NhaCungCapDAO;
 import dao.NhanVienDAO;
 import dao.SanPhamDAO;
+import entity.ChiTietPhieuNhap;
 import entity.NhaCungCap;
 import entity.NhanVien;
 import entity.PhieuNhap;
@@ -16,8 +17,6 @@ import java.util.Date;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-
-import entity.ChiTietPhieuNhap;
 import service.NhapHangService;
 import utils.PetPlusTheme;
 
@@ -108,13 +107,6 @@ public class dlgPhieuNhap extends JDialog {
                     setText(ncc.getMaNCC() + " - " + ncc.getTenNCC());
                 }
                 return this;
-            }
-        });
-
-        cboNhaCungCap.addActionListener(e -> {
-            NhaCungCap nccSelected = (NhaCungCap) cboNhaCungCap.getSelectedItem();
-            if (nccSelected != null) {
-                capNhatDanhSachSanPhamTheoNCC(nccSelected.getMaNCC());
             }
         });
 

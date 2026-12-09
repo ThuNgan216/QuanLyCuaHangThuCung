@@ -72,9 +72,12 @@ public class dlgSanPham extends JDialog {
     }
 
     private void themDong(JPanel p, GridBagConstraints g, int y, String label, JComponent c) {
-        g.gridx = 0; g.gridy = y; g.weightx = 0;
+        g.gridx = 0;
+        g.gridy = y;
+        g.weightx = 0;
         p.add(new JLabel(label), g);
-        g.gridx = 1; g.weightx = 1;
+        g.gridx = 1;
+        g.weightx = 1;
         p.add(c, g);
     }
 
@@ -87,8 +90,10 @@ public class dlgSanPham extends JDialog {
                 if (ma != null && ma.startsWith("SP")) {
                     try {
                         int num = Integer.parseInt(ma.substring(2));
-                        if (num > maxId) maxId = num;
-                    } catch (Exception ignored) {}
+                        if (num > maxId)
+                            maxId = num;
+                    } catch (Exception ignored) {
+                    }
                 }
             }
             txtMaSP.setText(String.format("SP%03d", maxId + 1));
@@ -106,7 +111,8 @@ public class dlgSanPham extends JDialog {
             }
             float gia = txtGiaBan.getText().trim().isEmpty() ? 0 : Float.parseFloat(txtGiaBan.getText().trim());
 
-            // Khi lưu giữ nguyên hoặc mặc định số lượng tồn cũ, không cho form ghi đè bừa bãi
+            // Khi lưu giữ nguyên hoặc mặc định số lượng tồn cũ, không cho form ghi đè bừa
+            // bãi
             int tonCu = 0;
             if (sanPhamHienTai != null) {
                 tonCu = sanPhamHienTai.getSoLuongTon();
@@ -115,16 +121,21 @@ public class dlgSanPham extends JDialog {
             SanPham sp = new SanPham(ma, ten, gia, tonCu);
 
             if (sanPhamHienTai == null) {
-                service.them(sp);
+                if (!service.them(sp)) {
+                    throw new RuntimeException("Không thể thêm sản phẩm vào cơ sở dữ liệu.");
+                }
                 JOptionPane.showMessageDialog(this, "Thêm sản phẩm mới thành công (Trạng thái: Chờ nhập)!");
             } else {
-                service.capNhat(sp);
+                if (!service.capNhat(sp)) {
+                    throw new RuntimeException("Không thể cập nhật sản phẩm.");
+                }
                 JOptionPane.showMessageDialog(this, "Cập nhật sản phẩm thành công!");
             }
             daLuu = true;
             dispose();
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "Giá bán phải là định dạng số hợp lệ.", "Lỗi định dạng", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Giá bán phải là định dạng số hợp lệ.", "Lỗi định dạng",
+                    JOptionPane.ERROR_MESSAGE);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Lỗi nghiệp vụ", JOptionPane.ERROR_MESSAGE);
         }
